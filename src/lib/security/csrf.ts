@@ -2,9 +2,7 @@ import "server-only";
 
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { ResponseCookie } from "next/dist/compiled/@edge-runtime/cookies";
-
-export const CSRF_COOKIE_NAME = "patne_csrf_seed";
-export const CSRF_HEADER_NAME = "x-csrf-token";
+export { CSRF_COOKIE_NAME, CSRF_HEADER_NAME } from "@/lib/security/csrf-constants";
 
 const TOKEN_PARTS = 2;
 
