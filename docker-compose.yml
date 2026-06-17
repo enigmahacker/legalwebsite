@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: patne_legal
+      POSTGRES_USER: patne
+      POSTGRES_PASSWORD: patne_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - patne-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patne -d patne_legal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  patne-postgres:
